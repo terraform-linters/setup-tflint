@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v3.32.6'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/dependabot.yml': []
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
@@ -42,8 +42,8 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'github/codeql-action@v3.32.6':
-        ref: 'v3.32.6'
-        commit: 'sha1-820e3160e279568db735cee8ed8f8e77a6da7818'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
