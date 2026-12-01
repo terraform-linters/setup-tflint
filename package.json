@@ -44,7 +44,7 @@
     "@actions/tool-cache": "^4.0.0",
     "@octokit/rest": "^22.0.1",
     "process": "^0.11.10",
-    "semver": "^7.8.5"
+    "semver": "^7.8.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
