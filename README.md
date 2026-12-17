@@ -62,6 +62,16 @@ Enable caching of TFLint plugins. When enabled, the action will cache the plugin
 
 Default: `"false"`
 
+A `cache-hit` output of `true` means the action restored plugins. It can
+also indicate a match on a fallback key. The TFLint executable uses the
+runner's separate tool cache. If that cache lacks the requested version
+and architecture, the action downloads the CLI even on a plugin cache hit.
+
+To diagnose a download, look for `TFLint plugin cache restored from key`
+for plugins and `Found TFLint ... in cache` for the CLI. Keep the
+`tflint --init` step so it can install any plugins missing from the restored
+directory.
+
 ### `tflint_config_path`
 
 Glob pattern for TFLint configuration file(s) used to generate the cache key. All matching files will be hashed together to determine cache validity. Supports glob patterns for monorepo setups.
