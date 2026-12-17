@@ -35,7 +35,7 @@ outputs:
   tflint-version:
     description: The installed version of TFLint
   cache-hit:
-    description: A boolean value to indicate a cache entry was found
+    description: Whether the plugin cache was restored, including fallback keys. Independent of the TFLint executable cache.
   stdout:
     description: The output (stdout) produced by the tflint command. Only available if `tflint_wrapper` is set to `true`.
   stderr:
