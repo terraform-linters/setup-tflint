@@ -68,3 +68,35 @@ export async function downloadCLI(url, checksums, version) {
 
   return pathToCLI;
 }
+
+/**
+ * Install the tflint CLI, reusing the runner's tool cache only when `checksums` is empty
+ * @param {object} options
+ * @param {string} options.url - Release asset download URL
+ * @param {string[]} options.checksums - Allowed checksums; empty list skips verification
+ * @param {string} options.version - Version being installed (for logging)
+ * @param {string} options.cacheVersion - Version as keyed in the tool cache
+ * @param {string} options.arch - Architecture as keyed in the tool cache
+ * @returns {Promise<string>} - Path to the CLI directory
+ */
+export async function installCLI({ url, checksums, version, cacheVersion, arch }) {
+  // Checksums verify the release archive, so an extracted copy in the tool cache can't be checked
+  if (checksums.length > 0) {
+    return downloadCLI(url, checksums, version);
+  }
+
+  const cached = tc.find('tflint', cacheVersion, arch);
+  if (cached) {
+    core.info(`Found TFLint ${version} in cache @ ${cached}`);
+
+    return cached;
+  }
+
+  const extracted = await downloadCLI(url, checksums, version);
+
+  core.info('Adding to the tool cache...');
+  const pathToCLI = await tc.cacheDir(extracted, 'tflint', cacheVersion, arch);
+  core.info(`Successfully cached TFLint to ${pathToCLI}`);
+
+  return pathToCLI;
+}
