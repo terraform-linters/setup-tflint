@@ -5,13 +5,12 @@ import path from 'path';
 import * as core from '@actions/core';
 import * as exec from '@actions/exec';
 import * as io from '@actions/io';
-import * as tc from '@actions/tool-cache';
 import { Octokit } from '@octokit/rest';
 
 import { BIN_SUFFIX, CLI_PATH_ENV } from '../wrapper/lib/tflint-protocol.js';
 
 import restoreCache from './cache-restore.js';
-import { downloadCLI } from './installer.js';
+import { installCLI } from './installer.js';
 import {
   mapArch,
   mapOS,
@@ -115,21 +114,16 @@ async function run() {
       arch,
       fetchLatestReleaseName,
     });
-    const normalizedVersion = normalizeVersion(version);
 
-    // Check if tool is already cached
-    let pathToCLI = tc.find('tflint', normalizedVersion, arch);
-    if (pathToCLI) {
-      core.info(`Found TFLint ${version} in cache @ ${pathToCLI}`);
-    } else {
-      core.debug(`Getting download URL for tflint version ${version}: ${platform} ${arch}`);
+    core.debug(`Getting download URL for tflint version ${version}: ${platform} ${arch}`);
 
-      pathToCLI = await downloadCLI(downloadUrl, checksums, version);
-
-      core.info('Adding to the tool cache...');
-      pathToCLI = await tc.cacheDir(pathToCLI, 'tflint', normalizedVersion, arch);
-      core.info(`Successfully cached TFLint to ${pathToCLI}`);
-    }
+    const pathToCLI = await installCLI({
+      url: downloadUrl,
+      checksums,
+      version,
+      cacheVersion: normalizeVersion(version),
+      arch,
+    });
 
     core.addPath(pathToCLI);
 
