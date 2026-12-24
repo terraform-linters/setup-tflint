@@ -62,6 +62,8 @@ Default: `"false"`
 
 Enable caching of TFLint plugins. When enabled, the action will cache the plugin directory and restore it on subsequent runs based on the hash of your TFLint configuration file(s).
 
+The action may still download the TFLint executable on a plugin cache hit.
+
 Default: `"false"`
 
 ### `tflint_config_path`
